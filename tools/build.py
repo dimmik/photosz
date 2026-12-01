@@ -28,6 +28,8 @@ FULL, THUMB = 2048, 720
 MAX_VIDEO = 24 * 1024 * 1024   # Cloudflare Pages: файл ≤ 25 МБ
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа",
           "сентября", "октября", "ноября", "декабря"]
+MONTHS_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август",
+              "сентябрь", "октябрь", "ноябрь", "декабрь"]
 TPL = os.path.join(os.path.dirname(__file__), "template.html")
 
 
@@ -228,6 +230,10 @@ def main():
     for (it, _, _), (w, h) in zip(jobs, sizes):
         m = meta[it["id"]]
         it.update(w=w, h=h, time=datetime.fromisoformat(m["time"]).strftime("%H:%M"))
+        if overrides.get("item_dates"):                      # кадры за разные годы: месяц и год вместо даты главы
+            t = datetime.fromisoformat(m["time"])
+            it.update(date="" if m.get("no_date") else f"{MONTHS_NOM[t.month - 1]} {t.year}",
+                      date_en="" if m.get("no_date") else f"{MONTHS_EN[t.month - 1]} {t.year}")
         if m.get("lat") and not m.get("gps_inferred"):          # для ссылки на карту (≈10 м)
             it.update(lat=round(m["lat"], 4), lon=round(m["lon"], 4))
         if it["type"] == "video":

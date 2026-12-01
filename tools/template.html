@@ -609,7 +609,7 @@ if (/[?&]v=/.test(location.search)) history.replaceState(null, "", location.path
     });
     document.getElementById("lb-cap").textContent = tx(it, "caption") + (it.note ? ". " + tx(it, "note") : "");
     const sub = document.getElementById("lb-sub");
-    sub.textContent = `${tx(it.chapter, "day")}, ${it.time}`;
+    sub.textContent = "date" in it ? tx(it, "date") : `${tx(it.chapter, "day")}, ${it.time}`;
     const loc = it.lat ? it : it.chapter.lat ? it.chapter : null;      // у кадра свои координаты, иначе — раздела
     if (loc) { const a = document.createElement("a"); a.className = "map"; a.href = mapUrl(loc); a.target = "_blank";
       a.rel = "noopener"; a.textContent = T.map + " ↗"; sub.append(" · ", a); }
